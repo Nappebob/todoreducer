@@ -1,26 +1,30 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, Button } from 'react-native';
 import { Todo } from '../types/Todo';
 
 interface TodoItemProps {
   todo: Todo;
-  onToggle: (id: string) => void;
+  onToggle: (id: number) => void;
+  onDelete: (id: number) => void;
 }
 
-export const TodoItem: React.FC<TodoItemProps> = ({ todo, onToggle }) => {
+export const TodoItem: React.FC<TodoItemProps> = ({ todo, onToggle, onDelete }) => {
   return (
     <Pressable onPress={() => onToggle(todo.id)}>
       {({ pressed }) => (
         <View style={[styles.container, pressed && styles.pressed]}>
-          <View style={[styles.statusDot, todo.done && styles.statusDotDone]} />
+          <View style={[styles.statusDot, todo.completed && styles.statusDotDone]} />
           <Text
             style={[
               styles.text,
-              todo.done && styles.textDone,
+              todo.completed && styles.textDone,
             ]}
           >
-            {todo.title}
+            {todo.text}
           </Text>
+          <View style={styles.deleteButton}>
+            <Button title="Delete" onPress={() => onDelete(todo.id)} color="#ff5c5c" />
+          </View>
         </View>
       )}
     </Pressable>
@@ -56,9 +60,13 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: 16,
+    flex: 1,
   },
   textDone: {
     textDecorationLine: 'line-through',
     color: '#999',
   },
+  deleteButton: {
+    justifyContent: 'center',
+  }
 });

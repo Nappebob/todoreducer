@@ -1,5 +1,5 @@
 export interface Todo {
-  id: string;
-  title: string;
-  done: boolean;
+  id: number;
+  text: string;
+  completed: boolean;
 }

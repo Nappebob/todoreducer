@@ -5,10 +5,11 @@ import { TodoItem } from './TodoItem';
 
 interface TodoListProps {
   todos: Todo[];
-  onToggleTodo: (id: string) => void;
+  onToggleTodo: (id: number) => void;
+  onDeleteTodo: (id: number) => void;
 }
 
-export const TodoList: React.FC<TodoListProps> = ({ todos, onToggleTodo }) => {
+export const TodoList: React.FC<TodoListProps> = ({ todos, onToggleTodo, onDeleteTodo }) => {
   if (todos.length === 0) {
     return (
       <View style={styles.emptyContainer}>
@@ -22,9 +23,9 @@ export const TodoList: React.FC<TodoListProps> = ({ todos, onToggleTodo }) => {
   return (
     <FlatList
       data={todos}
-      keyExtractor={(item) => item.id}
+      keyExtractor={(item) => item.id.toString()}
       renderItem={({ item }) => (
-        <TodoItem todo={item} onToggle={onToggleTodo} />
+        <TodoItem todo={item} onToggle={onToggleTodo} onDelete={onDeleteTodo} />
       )}
       contentContainerStyle={styles.listContent}
     />
